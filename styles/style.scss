@@ -1,0 +1,172 @@
+＊ {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: normal;
+}
+
+body {
+  overflow-x: hidden;
+  nav {
+    background-color: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    ul {
+      display: flex;
+      li {
+        list-style: none;
+        margin: 1rem;
+
+        a {
+          text-decoration: none;
+          color: black;
+          font-size: 1.2rem;
+          transition: all 0.1s ease-in-out;
+
+          &:hover {
+            color: rgb(142, 186, 47);
+          }
+        }
+      }
+    }
+  }
+  main {
+    section.main-area {
+      min-height: 70vh;
+      background-color: white;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+
+      div.info-area {
+        flex-basis: 450px;
+        // border: 2px solid black;
+
+        h1 {
+          font-size: 3.5rem;
+        }
+
+        h2 {
+          font-size: 1.2rem;
+        }
+
+        a {
+          background-color: rgb(142, 186, 47);
+          color: white;
+          font-size: 1.5rem;
+          padding: 0.8rem 1rem;
+          border-radius: 20px;
+          margin-top: 1.2rem;
+          display: inline-block;
+          transition: all 0.3s ease;
+          text-decoration: none;
+          &:hover {
+            background-color: rgb(121, 159, 38);
+            transform: scale(1.08);
+          }
+        }
+      }
+
+      div.img-area {
+        // border: 2px solid red;
+        flex-basis: 450px;
+        img {
+          width: 100%;
+        }
+      }
+    }
+    section.about-me {
+      background-color: rgb(231, 255, 233);
+      padding: 2rem 0;
+      display: flex;
+      justify-content: center;
+
+      section.description {
+        text-align: center;
+        width: 50%;
+
+        h2 {
+          font-size: 2.5rem;
+        }
+        .progress-bar-area {
+          p {
+            margin-top: 0.8rem;
+          }
+        }
+      }
+    }
+    section.resume {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 2rem;
+
+      section.table {
+        --bs-table-bg: none;
+        flex: 5 0 500px;
+        padding: 2rem;
+
+        table {
+          border-collapse: collapse;
+
+          tr {
+            border-bottom: 2px solid gray;
+            transition: all 0.3s ease;
+
+            &:hover {
+              background-color: lightgray;
+            }
+            td {
+              padding: 1rem;
+            }
+          }
+        }
+      }
+      section.picture {
+        flex: 1 1 500px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        img {
+          width: 80%;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  body {
+    nav {
+      position: static;
+      ul {
+        flex-direction: column;
+      }
+    }
+    main {
+      section.main-area {
+        min-height: 100vh;
+      }
+      section.about-me {
+        section.description {
+          width: 80%;
+        }
+      }
+      section.resume {
+        overflow-x: auto;
+      }
+    }
+  }
+}
